@@ -8,45 +8,57 @@
  * };
  */
 class Solution {
-public: 
-    void find(TreeNode* root,int k, vector<int>& ans){
-        if(root==nullptr || k<0)return;
-        if(k==0){
-        ans.push_back(root->val);
-        return;
-    }
-        find(root->left,k-1,ans);
-        find(root->right,k-1,ans);
-    }
-    void dfs(TreeNode* root,TreeNode* target,int k,int & distance,vector<int>& ans,bool & found){
-        if(!root) return;
-        if(root==target){
-            found=true;
-            distance=0;
-            find(root,k,ans);
-            return;
-        }
-        dfs(root->left,target,k,distance,ans,found);
-        if(found){
-            distance++;
-            if(distance==k) ans.push_back(root->val);
-            find(root->right,k-distance-1,ans);
-            return;
-        }
-        dfs(root->right,target,k,distance,ans,found);
-        if(found){
-            distance++;
-            if(distance==k)ans.push_back(root->val);
-            find(root->left,k-distance-1,ans);
-            return;
+public:
+    void mark_parent(TreeNode* root, unordered_map<TreeNode*, TreeNode*>& parent_track) {
+        queue<TreeNode*> q;
+        q.push(root);
+        while (!q.empty()) {
+            TreeNode* cur = q.front();
+            q.pop();
+            if (cur->left) {
+                parent_track[cur->left] = cur;
+                q.push(cur->left);
+            }
+            if (cur->right) {
+                parent_track[cur->right] = cur;
+                q.push(cur->right);
+            }
         }
     }
     vector<int> distanceK(TreeNode* root, TreeNode* target, int k) {
-        vector<int>ans;
-        bool found=false;
-        int distance=0;
-        dfs(root,target,k,distance,ans,found);
-        return ans;
+        unordered_map<TreeNode* ,TreeNode*>parent_track;
+        mark_parent(root,parent_track);
+        unordered_map<TreeNode*,bool> visited;
+        queue<TreeNode*> q;
+        q.push(target);
+        visited[target]=true;
+        int cur_level=0;
+        while(!q.empty()){
+            int size=q.size();
+            if(cur_level==k) break;
+            cur_level++;
+            for(int i=0;i<size;i++){
+                TreeNode* cur=q.front();
+                q.pop();
+                if(cur->left && !visited[cur->left]){
+                   q.push(cur->left);
+                   visited[cur->left]=true;
+                }
+                if(cur->right && !visited[cur->right]){
+                   q.push(cur->right);
+                   visited[cur->right]=true;
+                }
+                if(parent_track.count(cur) && !visited[parent_track[cur]]){
+                    q.push(parent_track[cur]);
+                    visited[parent_track[cur]]=true;
+                }
+            } 
+        }
+        vector<int> result;
+        while (!q.empty()) {
+            result.push_back(q.front()->val);
+            q.pop();
+        }
+        return result;
     }
 };
-   
