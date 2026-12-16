@@ -11,15 +11,15 @@
  */
 class Solution {
 public:
-    int leftnode(TreeNode* node){
-       int h=0;
-       while(node){
-        h++;
-        node=node->left;
-       }
-       return h;
+    int lh(TreeNode* node){
+        int h=0;
+        while(node){
+            h++;
+            node=node->left;
+        }
+        return h;
     }
-    int rightnode(TreeNode* node){
+    int rh(TreeNode* node){
         int h=0;
         while(node){
             h++;
@@ -29,8 +29,8 @@ public:
     }
     int countNodes(TreeNode* root) {
         if(root==nullptr) return 0;
-        int lh=leftnode(root) ,rh=rightnode(root);
-        if(lh==rh) return (1<<lh)-1;
+        int l=lh(root),r=rh(root);
+        if(l==r)return (1<<l)-1;
         return 1+countNodes(root->left)+countNodes(root->right);
     }
 };
