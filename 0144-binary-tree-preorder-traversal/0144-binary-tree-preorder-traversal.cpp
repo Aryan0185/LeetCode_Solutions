@@ -12,21 +12,25 @@
 class Solution {
 public:
     vector<int> preorderTraversal(TreeNode* root) {
-        stack<TreeNode*>st;
-        TreeNode* node=root;
-        vector<int>preorder;
-        while(true){
-            if(node!=nullptr){
-                preorder.push_back(node->val);
-                st.push(node);
-                node=node->left;
+         vector<int>postorder;
+        TreeNode* cur=root;
+        while(cur){
+            if(cur->left==nullptr){
+                postorder.push_back(cur->val);
+                cur=cur->right;
             }else{
-                if(st.empty()==true)break;
-                node=st.top();
-                st.pop();
-                node=node->right;          
+                TreeNode* prev=cur->left;
+                while(prev->right && prev->right!=cur) prev=prev->right;
+                if(prev->right==nullptr){
+                    prev->right=cur;
+                    postorder.push_back(cur->val);
+                    cur=cur->left;
+                }else{
+                    prev->right=nullptr;
+                    cur=cur->right;
+                }
             }
         }
-        return preorder;
+        return postorder;
     }
 };
