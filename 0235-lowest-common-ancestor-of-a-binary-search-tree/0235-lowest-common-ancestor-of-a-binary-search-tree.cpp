@@ -10,15 +10,12 @@
 
 class Solution {
 public:
-    TreeNode* check(TreeNode* root,TreeNode* p,TreeNode* q){
-        if(root==nullptr || root==p || root==q) return root;
-        TreeNode* leftnode=check(root->left,p,q);
-        TreeNode* rightnode=check(root->right,p,q);
-        if(leftnode && rightnode)return root;
-        if(leftnode)return leftnode;
-        return rightnode;
-    }
     TreeNode* lowestCommonAncestor(TreeNode* root, TreeNode* p, TreeNode* q) {
-        return check(root,p,q);
+        while(root){
+            if(p->val<root->val && q->val<root->val)root=root->left;
+            else if(p->val>root->val && q->val>root->val)root=root->right;
+            else return root;
+        }
+        return nullptr;
     }
 };
