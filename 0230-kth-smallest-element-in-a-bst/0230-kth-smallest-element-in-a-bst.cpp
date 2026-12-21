@@ -12,21 +12,25 @@
 class Solution {
 public:
     int kthSmallest(TreeNode* root, int k) {
-       vector<int>inorder;
-       stack<TreeNode*>st;
-       TreeNode* node=root;
-       while(true){
-        if(node!=nullptr){
-            st.push(node);
-            node=node->left;
-        }else{
-            if(st.empty()) break;
-            node=st.top();
-            st.pop();
-            inorder.push_back(node->val);
-            node=node->right;
+        TreeNode* cur=root;
+        int ans=-1;
+        while(cur){
+            if(cur->left==nullptr){
+                if(--k==0)ans=cur->val;
+                cur=cur->right;
+            }else{
+                TreeNode* prev=cur->left;
+                while(prev->right && prev->right!=cur)prev=prev->right;
+                if(prev->right==nullptr){
+                    prev->right=cur;
+                    cur=cur->left;
+                }else{
+                    prev->right=nullptr;
+                    if(--k==0) ans=cur->val;
+                    cur=cur->right;
+                }
+            }
         }
-       }
-       return inorder[k-1];
+        return ans;
     }
 };
