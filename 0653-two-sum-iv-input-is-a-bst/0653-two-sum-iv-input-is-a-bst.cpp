@@ -9,9 +9,7 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-class Solution {
-public:
-    class BSTIterator {
+ class BSTIterator {
     stack<TreeNode*> st;
     bool reverse;                   
     void pushAll(TreeNode* node) {
@@ -32,6 +30,8 @@ public:
     }
     bool hasNext() { return !st.empty(); }
 };
+class Solution {
+public:
     bool findTarget(TreeNode* root, int k) {
           if (!root) return false;
         BSTIterator l(root, false), r(root, true);
