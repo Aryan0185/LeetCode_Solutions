@@ -11,21 +11,33 @@
  */
 class Solution {
 public:
-    TreeNode* prev=nullptr;
-    TreeNode* first=nullptr;
-    TreeNode* second=nullptr;
-    void helper(TreeNode* node){
-        if(!node)return;
-        helper(node->left);
-        if(prev && prev->val>node->val){
-            if(!first) first=prev;
-            second=node;
+    void check(TreeNode* cur,TreeNode* prev,TreeNode* &first,TreeNode* &sec){
+        if(prev && prev->val>cur->val){
+            if(!first)first=prev;
+            sec=cur;
         }
-        prev=node;
-        helper(node->right);
     }
     void recoverTree(TreeNode* root) {
-        helper(root);
-        swap(first->val,second->val);
+        TreeNode* cur=root,*prev=nullptr,*first=nullptr,*sec=nullptr;
+        while(cur){
+            if(cur->left==nullptr){
+                check(cur,prev,first,sec);
+                prev=cur;
+                cur=cur->right;
+            }else{
+                TreeNode* pre=cur->left;
+                while(pre->right!=cur && pre->right!=nullptr)pre=pre->right;
+                if(pre->right==nullptr){
+                    pre->right=cur;
+                    cur=cur->left;
+                }else{
+                  pre->right=nullptr;
+                    check(cur,prev,first,sec);
+                    prev=cur;
+                    cur=cur->right;
+                }
+            }
+        }
+        swap(first->val,sec->val);
     }
 };
