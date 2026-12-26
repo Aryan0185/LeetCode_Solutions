@@ -12,7 +12,6 @@ public:
     }
     int findKthLargest(vector<int>& nums, int k) {
         int n=nums.size();
-        if(n==1) return nums[0];
         for(int i=n/2-1;i>=0;i--){
             seftdown(nums,n,i);
         }
